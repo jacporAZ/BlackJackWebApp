@@ -1,0 +1,19 @@
+
+:root { --bg:#0b1321; --card:#121a2b; --accent:#3ddc97; --muted:#93a1b0; --text:#e7eef8; }
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--text)}
+header, footer{ text-align:center; padding:1rem; color:var(--muted) }
+h1{ color:var(--text); margin:.5rem 0 0 }
+main{ max-width:950px; margin:0 auto; padding:1rem }
+.card{ background:var(--card); border-radius:16px; padding:1rem 1.2rem; margin:1rem 0; box-shadow:0 4px 20px rgba(0,0,0,.25) }
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:1rem }
+label{ display:block; margin:.5rem 0 .25rem; color:var(--muted) }
+select, input[type="number"]{ width:100%; padding:.5rem .6rem; border-radius:10px; border:1px solid #223; background:#0d1628; color:var(--text) }
+button{ background:var(--accent); color:#06101a; border:none; padding:.6rem .9rem; border-radius:12px; font-weight:600; cursor:pointer; margin-top:.6rem }
+button:hover{ filter:brightness(1.05) }
+.cards{ display:flex; gap:.6rem; flex-wrap:wrap }
+.badge{ background:#18253c; border:1px solid #223; padding:.45rem .6rem; border-radius:999px }
+.checkbox{ margin-top: .8rem; display:flex; align-items:center; gap:.5rem }
+.advice{ margin-top: .6rem; font-weight:700; font-size:1.1rem }
+.big-card{ font-size:2.5rem; text-align:center; padding:1.2rem; border:2px dashed #234; border-radius:12px; min-width:120px }
+.counter #next-card{ margin-top: .6rem }
+@media (max-width: 800px){ .grid{ grid-template-columns:1fr } }

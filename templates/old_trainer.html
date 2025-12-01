@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Strategy Tools - Blackjack Trainer{% endblock %}
+{% block header %}Strategy Tools{% endblock %}
+
+{% block content %}
+<section class="card">
+  <h2>Strategy Advisor</h2>
+  <div class="grid">
+    <div>
+      <label>Player Cards</label>
+      <div id="player-cards" class="cards"></div>
+      <button id="add-card">+ Add Card</button>
+      <label class="checkbox">
+        <input id="can-split" type="checkbox" checked> Splitting allowed
+      </label>
+    </div>
+    <div>
+      <label>Dealer Upcard</label>
+      <select id="dealer">
+        {% for r in ranks %}
+          <option value="{{ r }}">{{ r }}</option>
+        {% endfor %}
+      </select>
+      <button id="advise-btn">Get Advice</button>
+      <div id="advice" class="advice"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Hi-Lo Counting Trainer</h2>
+  <p>Keep a running count. 2–6=+1, 7–9=0, 10/J/Q/K/A=-1.</p>
+  <div class="grid">
+    <div class="counter">
+      <div class="big-card" id="shown-card">?</div>
+      <button id="next-card">Draw Card</button>
+    </div>
+    <div>
+      <label>Your running count</label>
+      <input type="number" id="user-count" value="0">
+      <button id="check-count">Check</button>
+      <div id="count-feedback"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

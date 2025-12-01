@@ -4,20 +4,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blackjack Trainer</title>
+  <title>{% block title %}Blackjack Trainer{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
+  {% if current_user.is_authenticated %}
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{{ url_for('dashboard') }}" class="nav-brand">🃏 Blackjack Trainer</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('old_trainer') }}">Strategy Tools</a>
+        <span class="nav-user">{{ current_user.username }}</span>
+        <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+  
   <header>
-    <h1>Blackjack Strategy & Counting Trainer</h1>
-    <p>Python (Flask) backend + HTML/JS frontend</p>
+    <h1>{% block header %}Blackjack Strategy & Counting Trainer{% endblock %}</h1>
   </header>
+  
   <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    
     {% block content %}{% endblock %}
   </main>
+  
   <footer>
-    <p>Built with Flask • Educational use only</p>
+    <p>Practice responsible gaming. Card counting is legal but casinos may ask you to leave.</p>
   </footer>
+  
   <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

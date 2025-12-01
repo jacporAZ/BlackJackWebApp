@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Practice: {{ lesson.title }} - Blackjack Trainer{% endblock %}
+{% block header %}Practice: {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+  <div class="breadcrumb">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a> / 
+    <a href="{{ url_for('view_lesson', lesson_id=lesson.id) }}">{{ lesson.title }}</a> / 
+    <span>Practice</span>
+  </div>
+
+  <section class="card">
+    <div class="practice-intro">
+      <h3>Hands-On Practice</h3>
+      <p>Play 10 hands and make the correct basic strategy decisions. You'll get instant feedback!</p>
+      <div class="practice-stats">
+        <span>Hands Completed: <strong id="hands-completed">{{ progress.practice_hands_completed }}</strong>/10</span>
+        <span>Correct Decisions: <strong id="hands-correct">{{ progress.practice_hands_correct }}</strong></span>
+        <span>Accuracy: <strong id="accuracy">{{ ((progress.practice_hands_correct / progress.practice_hands_completed * 100)|int) if progress.practice_hands_completed > 0 else 0 }}%</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card game-area">
+    <div id="game-container">
+      <div id="dealer-section">
+        <h3>Dealer</h3>
+        <div id="dealer-cards" class="card-display"></div>
+        <div id="dealer-total" class="hand-total"></div>
+      </div>
+
+      <div id="player-section">
+        <h3>You</h3>
+        <div id="player-cards" class="card-display"></div>
+        <div id="player-total" class="hand-total"></div>
+      </div>
+
+      <div id="game-controls">
+        <button id="btn-hit" class="game-btn" disabled>Hit</button>
+        <button id="btn-stand" class="game-btn" disabled>Stand</button>
+        <button id="btn-double" class="game-btn" disabled>Double Down</button>
+        <button id="btn-new-hand" class="btn-primary">Deal New Hand</button>
+      </div>
+
+      <div id="game-feedback" class="game-feedback"></div>
+      <div id="recommendation" class="recommendation"></div>
+    </div>
+  </section>
+
+  <section class="card hint-box">
+    <h3>💡 Remember</h3>
+    <div id="lesson-hints">
+      <p>Follow the basic strategy you learned in this lesson. You'll get instant feedback on each decision!</p>
+    </div>
+  </section>
+</div>
+
+<script>
+  const LESSON_ID = {{ lesson.id }};
+  let handsCompleted = {{ progress.practice_hands_completed }};
+  let handsCorrect = {{ progress.practice_hands_correct }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='practice.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title }} - Blackjack Trainer{% endblock %}
+{% block header %}Lesson {{ lesson.order }}: {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="lesson-container">
+  <div class="breadcrumb">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a> / <span>{{ lesson.title }}</span>
+  </div>
+
+  <section class="card lesson-content">
+    <div class="lesson-category-badge">
+      {% if lesson.category == 'basic_strategy' %}
+        📊 Basic Strategy
+      {% else %}
+        🧮 Card Counting
+      {% endif %}
+    </div>
+    
+    {{ lesson.content|safe }}
+    
+    <div class="lesson-actions">
+      <a href="{{ url_for('take_quiz', lesson_id=lesson.id) }}" class="btn-primary">Take the Quiz →</a>
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+    </div>
+  </section>
+
+  {% if progress %}
+  <section class="card progress-sidebar">
+    <h3>Your Progress</h3>
+    <ul class="progress-checklist">
+      <li class="{% if progress.lesson_viewed %}checked{% endif %}">
+        <span class="check">{% if progress.lesson_viewed %}✓{% else %}○{% endif %}</span>
+        Read lesson
+      </li>
+      <li class="{% if progress.quiz_score and progress.quiz_score >= 70 %}checked{% endif %}">
+        <span class="check">{% if progress.quiz_score and progress.quiz_score >= 70 %}✓{% else %}○{% endif %}</span>
+        Pass quiz (70%+)
+        {% if progress.quiz_score %}
+          <span class="score">Score: {{ progress.quiz_score }}%</span>
+        {% endif %}
+      </li>
+      <li class="{% if progress.practice_hands_completed >= 10 %}checked{% endif %}">
+        <span class="check">{% if progress.practice_hands_completed >= 10 %}✓{% else %}○{% endif %}</span>
+        Complete 10 practice hands
+        <span class="score">{{ progress.practice_hands_completed }}/10</span>
+      </li>
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

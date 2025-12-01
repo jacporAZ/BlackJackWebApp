@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Quiz Results - Blackjack Trainer{% endblock %}
+{% block header %}Quiz Results{% endblock %}
+
+{% block content %}
+<div class="quiz-results-container">
+  <div class="breadcrumb">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a> / 
+    <a href="{{ url_for('view_lesson', lesson_id=lesson.id) }}">{{ lesson.title }}</a> / 
+    <span>Results</span>
+  </div>
+
+  <section class="card">
+    <div class="score-display {% if passed %}passed{% else %}failed{% endif %}">
+      <div class="score-circle">
+        <div class="score-value">{{ percentage }}%</div>
+        <div class="score-label">{{ score }}/{{ total }}</div>
+      </div>
+      
+      {% if passed %}
+        <h2>✓ Passed!</h2>
+        <p>Great job! You can now move on to the practice hands.</p>
+      {% else %}
+        <h2>Keep Trying!</h2>
+        <p>You need 70% or higher to pass. Review the lesson and try again.</p>
+      {% endif %}
+    </div>
+
+    <div class="results-list">
+      {% for result in results %}
+      <div class="result-item {% if result.is_correct %}correct{% else %}incorrect{% endif %}">
+        <div class="result-icon">
+          {% if result.is_correct %}✓{% else %}✗{% endif %}
+        </div>
+        <div class="result-content">
+          <p class="result-question">{{ result.question }}</p>
+          <p class="result-answer">
+            <strong>Your answer:</strong> {{ result.user_answer or 'Not answered' }}
+            {% if not result.is_correct %}
+              <br><strong>Correct answer:</strong> {{ result.correct_answer }}
+            {% endif %}
+          </p>
+          {% if result.explanation %}
+            <p class="result-explanation">{{ result.explanation }}</p>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="quiz-actions">
+      {% if passed %}
+        <a href="{{ url_for('practice_game', lesson_id=lesson.id) }}" class="btn-primary">Start Practice →</a>
+      {% else %}
+        <a href="{{ url_for('view_lesson', lesson_id=lesson.id) }}" class="btn-primary">Review Lesson</a>
+        <a href="{{ url_for('take_quiz', lesson_id=lesson.id) }}" class="btn-secondary">Retake Quiz</a>
+      {% endif %}
+      <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

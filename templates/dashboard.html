@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Blackjack Trainer{% endblock %}
+{% block header %}Your Learning Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <section class="card stats-card">
+    <h2>Your Progress</h2>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-value">{{ completed_lessons }}</div>
+        <div class="stat-label">Lessons Completed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">{{ total_lessons }}</div>
+        <div class="stat-label">Total Lessons</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">{{ (completed_lessons / total_lessons * 100)|int }}%</div>
+        <div class="stat-label">Completion Rate</div>
+      </div>
+    </div>
+  </section>
+
+  {% if current_lesson %}
+  <section class="card current-lesson">
+    <h2>🎯 Continue Learning</h2>
+    <h3>{{ current_lesson.title }}</h3>
+    <p class="lesson-category">
+      {% if current_lesson.category == 'basic_strategy' %}
+        📊 Basic Strategy
+      {% else %}
+        🧮 Card Counting
+      {% endif %}
+    </p>
+    <a href="{{ url_for('view_lesson', lesson_id=current_lesson.id) }}" class="btn-primary">Start Lesson</a>
+  </section>
+  {% else %}
+  <section class="card current-lesson">
+    <h2>🎉 Congratulations!</h2>
+    <p>You've completed all available lessons! Keep practicing to master your skills.</p>
+  </section>
+  {% endif %}
+
+  <section class="card">
+    <h2>All Lessons</h2>
+    <div class="lessons-list">
+      {% for lesson in lessons %}
+      <div class="lesson-item {% if progress_dict[lesson.id] and progress_dict[lesson.id].completed %}completed{% elif not current_user.is_lesson_unlocked(lesson.id) %}locked{% endif %}">
+        <div class="lesson-header">
+          <div class="lesson-info">
+            <span class="lesson-number">Lesson {{ lesson.order }}</span>
+            <h3>{{ lesson.title }}</h3>
+            <span class="lesson-badge">
+              {% if lesson.category == 'basic_strategy' %}
+                📊 Basic Strategy
+              {% else %}
+                🧮 Card Counting
+              {% endif %}
+            </span>
+          </div>
+          <div class="lesson-status">
+            {% if progress_dict[lesson.id] and progress_dict[lesson.id].completed %}
+              <span class="status-badge completed">✓ Completed</span>
+            {% elif not current_user.is_lesson_unlocked(lesson.id) %}
+              <span class="status-badge locked">🔒 Locked</span>
+            {% elif progress_dict[lesson.id] %}
+              <span class="status-badge in-progress">⏳ In Progress</span>
+            {% else %}
+              <span class="status-badge available">📖 Available</span>
+            {% endif %}
+          </div>
+        </div>
+        
+        {% if progress_dict[lesson.id] %}
+        <div class="lesson-progress">
+          <div class="progress-item">
+            <span>📚 Lesson: </span>
+            <span>{% if progress_dict[lesson.id].lesson_viewed %}✓{% else %}○{% endif %}</span>
+          </div>
+          <div class="progress-item">
+            <span>📝 Quiz: </span>
+            <span>{% if progress_dict[lesson.id].quiz_score %}{{ progress_dict[lesson.id].quiz_score }}%{% else %}Not taken{% endif %}</span>
+          </div>
+          <div class="progress-item">
+            <span>🎮 Practice: </span>
+            <span>{{ progress_dict[lesson.id].practice_hands_completed }}/10 hands</span>
+          </div>
+        </div>
+        {% endif %}
+        
+        {% if current_user.is_lesson_unlocked(lesson.id) %}
+        <div class="lesson-actions">
+          <a href="{{ url_for('view_lesson', lesson_id=lesson.id) }}" class="btn-secondary">View Lesson</a>
+          {% if progress_dict[lesson.id] and progress_dict[lesson.id].lesson_viewed %}
+            <a href="{{ url_for('take_quiz', lesson_id=lesson.id) }}" class="btn-secondary">Take Quiz</a>
+          {% endif %}
+          {% if progress_dict[lesson.id] and progress_dict[lesson.id].quiz_score and progress_dict[lesson.id].quiz_score >= 70 %}
+            <a href="{{ url_for('practice_game', lesson_id=lesson.id) }}" class="btn-secondary">Practice</a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}
